@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77, #778da9);
+  background-size: 400% 400%;
+  animation: fondo 10s ease infinite;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes fondo {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.contenedor {
+  text-align: center;
+}
+
+.titulo {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  color: #e3f2fd;
+  text-shadow: 0 0 10px rgba(200, 220, 255, 0.6);
+}
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 18px 50px;
+  font-size: 1.5rem;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  color: #fff;
+}
+
+.btn-spotify {
+  background: #1DB954;
+}
+
+.btn-spotify::before,
+.btn-spotify::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.3);
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.btn-spotify:hover {
+  transform: translate(-8px, -8px);
+}
+
+.btn-spotify:hover::after {
+  transform: translate(4px, 4px);
+}
+
+.btn-spotify:hover::before {
+  transform: translate(8px, 8px);
+}
+
+.btn-youtube {
+  background: #FF0000;
+  border: 2px solid #fff;
+}
+
+.btn-youtube::before,
+.btn-youtube::after {
+  content: "";
+  position: absolute;
+  border: 3px solid #fff;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  transition: transform 0.3s ease;
+}
+
+.btn-youtube:hover::after {
+  transform: translate(-5px, -5px);
+}
+
+.btn-youtube:hover::before {
+  transform: translate(5px, 5px);
+}
+
+.btn-twitch {
+  background: linear-gradient(45deg, #9146FF, #772CE8);
+  border-radius: 40px;
+  box-shadow: 0 0 20px rgba(145, 70, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-twitch::after {
+  content: "";
+  width: 400px;
+  height: 400px;
+  position: absolute;
+  top: -50px;
+  left: -100px;
+  background-image: linear-gradient(-225deg, #9146FF 0%, #772CE8 60%, #C77DFF 100%);
+  z-index: -1;
+  transition: transform 0.5s ease;
+}
+
+.btn-twitch:hover {
+  transform: translate(0, -6px);
+  box-shadow: 10px -16px 25px 0 rgba(145, 70, 255, 0.5),
+              -10px 10px 25px 0 rgba(199, 125, 255, 0.7);
+}
+
+.btn-twitch:hover::after {
+  transform: rotate(150deg);
+}
+
+i {
+  margin-right: 10px;
+}
